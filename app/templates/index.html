@@ -1,0 +1,44 @@
+{% extends "base.html" %}{% block title %}New scan{% endblock %}{% block content %}
+<div class="grid2">
+<div class="card"><h2>Upload MRI scan</h2>
+<form method="post" enctype="multipart/form-data" id="f">
+<label>Patient name / ID (optional)</label><input type="text" name="patient" placeholder="e.g. P-1024">
+<label>MRI image</label>
+<div class="drop" id="drop"><div id="dt">Drag &amp; drop an MRI image here, or click to browse<br><span class="muted">JPG · PNG · BMP · TIFF, up to 10 MB</span></div>
+<img id="prev" style="display:none"><input type="file" name="image" id="file" accept="image/*" hidden></div>
+<button type="submit">Analyze scan</button><div class="spinner" id="sp">Running ResNet-50 and Grad-CAM…</div>
+</form></div>
+
+<div class="card">
+{% if result %}
+  {% set name, desc = info.get(result.label, (result.label, '')) %}
+  <h2>Result</h2>
+  <div class="verdict {{ 'clear' if result.label=='notumor' else 'tumor' }}">{{ name }}</div>
+  <div class="muted">{{ desc }}</div>
+  <p>Confidence: <b>{{ '%.2f'|format(result.confidence*100) }}%</b></p>
+  {% for c,p in result.probabilities.items()|sort(attribute=1, reverse=true) %}
+  <div class="bar"><span class="name">{{ info.get(c,(c,))[0] }}</span><span class="track"><span class="fill" style="width:{{ p*100 }}%"></span></span><span class="pct">{{ '%.1f'|format(p*100) }}%</span></div>
+  {% endfor %}
+  {% if not result.looks_like_mri %}<div class="note">This image doesn't look like a brain MRI scan (it has colour or no dark background). The prediction is likely meaningless.</div>
+  {% elif result.confidence < threshold %}<div class="note">Low confidence — the model is unsure. Review this scan manually.</div>{% endif %}
+{% else %}
+  <h2>How it works</h2>
+  <p class="muted">The uploaded scan is resized to 224×224, passed through a ResNet-50 network fine-tuned on brain MRIs, and classified as <b>Glioma</b>, <b>Meningioma</b>, <b>Pituitary tumor</b> or <b>No tumor</b>. A Grad-CAM heatmap shows which region of the scan drove the decision.</p>
+{% endif %}
+</div></div>
+
+{% if result %}
+<div class="card"><h2>Grad-CAM explanation</h2>
+<div class="imgs"><figure><img src="{{ url_for('uploaded', fn=result.image_file) }}"><figcaption>Input MRI (224×224)</figcaption></figure>
+<figure><img src="{{ url_for('uploaded', fn=result.gradcam_file) }}"><figcaption>Grad-CAM — red areas influenced the prediction most</figcaption></figure></div></div>
+{% endif %}
+<script>
+const d=document.getElementById('drop'),fi=document.getElementById('file'),pv=document.getElementById('prev');
+d.onclick=()=>fi.click();
+function show(file){if(!file)return;pv.src=URL.createObjectURL(file);pv.style.display='inline-block';document.getElementById('dt').textContent=file.name;}
+fi.onchange=()=>show(fi.files[0]);
+['dragover','dragenter'].forEach(e=>d.addEventListener(e,ev=>{ev.preventDefault();d.classList.add('over')}));
+['dragleave','drop'].forEach(e=>d.addEventListener(e,ev=>{ev.preventDefault();d.classList.remove('over')}));
+d.addEventListener('drop',ev=>{fi.files=ev.dataTransfer.files;show(fi.files[0])});
+document.getElementById('f').onsubmit=()=>{document.getElementById('sp').style.display='block'};
+</script>{% endblock %}

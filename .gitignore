@@ -1,0 +1,6 @@
+dataset/
+app/uploads/
+app/*.db
+__pycache__/
+*.pyc
+venv/

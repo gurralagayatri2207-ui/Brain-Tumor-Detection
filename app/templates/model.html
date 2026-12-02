@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Model{% endblock %}{% block content %}
+<div class="card"><h2>Architecture</h2>
+<p class="muted">ResNet-50 (ImageNet pre-trained, 50 layers with residual connections) → Global Average Pooling → Dense(256, ReLU) → Dropout(0.5) → Dense(4, Softmax). Trained in two stages: frozen backbone with Adam (lr 1e-4), then fine-tuning the conv5 block (lr 1e-5) with augmentation, class weights, early stopping and LR scheduling. Input 224×224×3, categorical cross-entropy loss.</p></div>
+{% if metrics %}
+<div class="card"><h2>Test-set performance</h2><div class="stats"><div class="stat"><b>{{ '%.2f'|format(metrics.accuracy*100) }}%</b>Accuracy</div></div>
+<table style="margin-top:14px"><tr><th>Class</th><th>Precision</th><th>Recall</th><th>F1-score</th><th>Images</th></tr>
+{% for c in metrics.classes %}{% set m = metrics.per_class[c] %}<tr><td>{{ info.get(c,(c,))[0] }}</td>
+<td>{{ '%.3f'|format(m.precision) }}</td><td>{{ '%.3f'|format(m.recall) }}</td><td>{{ '%.3f'|format(m['f1-score']) }}</td><td>{{ m.support|int }}</td></tr>{% endfor %}</table></div>
+<div class="grid2"><div class="card"><h2>Confusion matrix</h2><img style="width:100%" src="{{ url_for('report_file', fn='confusion_matrix.png') }}"></div>
+<div class="card"><h2>Training curves</h2><img style="width:100%" src="{{ url_for('report_file', fn='accuracy_loss.png') }}"></div></div>
+{% else %}<div class="card"><p class="muted">No evaluation report yet — run <code>python train.py</code>.</p></div>{% endif %}
+{% endblock %}
