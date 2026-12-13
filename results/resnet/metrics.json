@@ -1,0 +1,133 @@
+{
+  "classes": [
+    "glioma",
+    "meningioma",
+    "notumor",
+    "pituitary"
+  ],
+  "accuracy": 0.5706618962432916,
+  "macro": {
+    "precision": 0.7127351330811723,
+    "recall": 0.6158975532521433,
+    "f1-score": 0.5620425438182447,
+    "support": 559.0
+  },
+  "weighted": {
+    "precision": 0.7291398291768755,
+    "recall": 0.5706618962432916,
+    "f1-score": 0.5351904682050301,
+    "support": 559.0
+  },
+  "per_class": {
+    "glioma": {
+      "precision": 0.9811320754716981,
+      "recall": 0.31137724550898205,
+      "f1-score": 0.4727272727272727,
+      "support": 167.0
+    },
+    "meningioma": {
+      "precision": 0.7894736842105263,
+      "recall": 0.28662420382165604,
+      "f1-score": 0.4205607476635514,
+      "support": 157.0
+    },
+    "notumor": {
+      "precision": 0.6306306306306306,
+      "recall": 0.8974358974358975,
+      "f1-score": 0.7407407407407407,
+      "support": 78.0
+    },
+    "pituitary": {
+      "precision": 0.44970414201183434,
+      "recall": 0.9681528662420382,
+      "f1-score": 0.6141414141414141,
+      "support": 157.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      52,
+      11,
+      17,
+      87
+    ],
+    [
+      1,
+      45,
+      20,
+      91
+    ],
+    [
+      0,
+      0,
+      70,
+      8
+    ],
+    [
+      0,
+      1,
+      4,
+      152
+    ]
+  ],
+  "auc_ovr": {
+    "glioma": 0.923591592325553,
+    "meningioma": 0.7699876414107805,
+    "notumor": 0.9678021216482755,
+    "pituitary": 0.9270209462242925
+  },
+  "macro_auc": 0.8971005754022254,
+  "reliability": [
+    {
+      "bin": 2,
+      "count": 2,
+      "confidence": 0.2877044379711151,
+      "accuracy": 0.0
+    },
+    {
+      "bin": 3,
+      "count": 32,
+      "confidence": 0.368826299905777,
+      "accuracy": 0.34375
+    },
+    {
+      "bin": 4,
+      "count": 75,
+      "confidence": 0.4589029848575592,
+      "accuracy": 0.36
+    },
+    {
+      "bin": 5,
+      "count": 90,
+      "confidence": 0.5511574745178223,
+      "accuracy": 0.43333333333333335
+    },
+    {
+      "bin": 6,
+      "count": 75,
+      "confidence": 0.6378272175788879,
+      "accuracy": 0.44
+    },
+    {
+      "bin": 7,
+      "count": 76,
+      "confidence": 0.7566006779670715,
+      "accuracy": 0.4473684210526316
+    },
+    {
+      "bin": 8,
+      "count": 115,
+      "confidence": 0.8526322841644287,
+      "accuracy": 0.7652173913043478
+    },
+    {
+      "bin": 9,
+      "count": 94,
+      "confidence": 0.9484062790870667,
+      "accuracy": 0.925531914893617
+    }
+  ],
+  "ece": 0.1251186812179886,
+  "brier": 0.5618590723238878,
+  "checkpoint_sha256": "6e4016314c371d1340158c1595e76cdfec3f32e1ec3f18b26a35b28478858f89"
+}

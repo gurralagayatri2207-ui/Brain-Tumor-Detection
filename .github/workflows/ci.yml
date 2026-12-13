@@ -1,0 +1,26 @@
+name: CPU checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CUDA_VISIBLE_DEVICES: "-1"
+      TF_NUM_INTEROP_THREADS: "1"
+      TF_NUM_INTRAOP_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest -v
+      - run: python scripts/make_dummy_dataset.py
+      - run: python data.py --root smoke/synthetic --out smoke/manifest.json
+      - run: python train.py --arch cnn --run smoke/cnn --manifest smoke/manifest.json --root smoke/synthetic --epochs-head 1
+      - run: python evaluate.py --run smoke/cnn --manifest smoke/manifest.json --root smoke/synthetic
+      - run: MODEL_DIR=smoke/cnn python predict.py smoke/synthetic/Testing/glioma/glioma_0.jpg
+      - run: MODEL_DIR=smoke/cnn CHECK_RUN=1 python -m unittest -v test_project.WebTests.test_checkpoint_inference

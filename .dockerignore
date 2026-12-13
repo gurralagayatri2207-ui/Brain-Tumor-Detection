@@ -1,0 +1,11 @@
+**
+!requirements.txt
+!app/
+!app/app.py
+!app/templates/
+!app/templates/*.html
+!app/static/
+!app/static/*.css
+!config.py
+!model_utils.py
+!data.py

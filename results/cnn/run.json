@@ -1,0 +1,16 @@
+{
+  "arch": "cnn",
+  "root": "dataset",
+  "manifest": "manifest.json",
+  "run": "model\\cnn",
+  "seed": 42,
+  "batch": 32,
+  "epochs_head": 6,
+  "epochs_finetune": 15,
+  "no_imagenet": false,
+  "cache": true,
+  "manifest_hash": "5d85377312cdbdd45762c33e37aae9f71536ce92c7d21325bd34412277f387f0",
+  "tensorflow": "2.22.0",
+  "python": "3.14.7",
+  "ordered_pilot": true
+}
