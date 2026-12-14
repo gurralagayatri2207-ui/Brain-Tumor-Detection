@@ -6,6 +6,43 @@
 
 See [the audit and pilot report](REPORT.md) for the local data, protocol, measured results and limitations. Images, manifests, SQLite records and weights stay local. A fresh checkout needs a dataset and training run or a trusted compatible run directory.
 
+## Application Demo
+
+**Research and education only. This application is not a clinical diagnostic system.**
+
+These screenshots show a separate five-epoch CNN run on the [7,023-image public dataset](https://www.kaggle.com/dsv/2645886). The ResNet50 pilot above used a different collection. The two runs cannot be compared directly.
+
+The dataset labels this slice as glioma. The CNN incorrectly ranked the pituitary class first at 46.98%, triggering the low-confidence warning. Softmax scores do not measure clinical risk.
+
+![Four-class scores and low-confidence warning](docs/screenshots/classification.png)
+
+<details>
+<summary>MRI slice upload and preview</summary>
+
+The upload form previews a public example before analysis. The study code is synthetic.
+
+![MRI slice upload and preview](docs/screenshots/mri-upload.png)
+
+</details>
+
+<details>
+<summary>Grad-CAM for the incorrect prediction</summary>
+
+The input, activation map and overlay show which regions influenced the predicted class. The highlighted areas do not establish tumor location or boundaries.
+
+![Grad-CAM for the incorrect prediction](docs/screenshots/grad-cam.png)
+
+</details>
+
+<details>
+<summary>CNN test performance</summary>
+
+The selected checkpoint reached 76.92% accuracy and 0.751 macro F1 on 572 held-out slices. Only 13 carried the no-tumor label. Patient IDs were unavailable, so these are image-level results.
+
+![CNN test performance](docs/screenshots/test-performance.png)
+
+</details>
+
 ## Environment
 
 From this repository root, use Python 3.12 in a fresh environment. On Windows use `py -3.12 -m venv .venv` and `.\.venv\Scripts\Activate.ps1`. On Linux use `python3.12 -m venv .venv` and `source .venv/bin/activate`.
